@@ -1,0 +1,10 @@
+{
+  "name": "learning-coach",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev:backend": "cd backend && node server.js",
+    "dev:frontend": "cd frontend && npm run dev",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install"
+  }
+}
