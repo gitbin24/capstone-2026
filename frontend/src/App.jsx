@@ -14,9 +14,6 @@ const PAGES = {
   files: FileUpload,
 };
 
-// ChatBot uses its own dark background so we skip the global wrapper for it
-const DARK_PAGES = new Set(['chat']);
-
 export default function App() {
   const [activeTab, setActiveTab] = useState('main');
   const Page = PAGES[activeTab];
@@ -26,7 +23,7 @@ export default function App() {
       height: '100dvh',
       display: 'flex',
       flexDirection: 'column',
-      background: DARK_PAGES.has(activeTab) ? '#0f172a' : '#f9fafb',
+      background: '#0f172a',
       overflow: 'hidden',
     }}>
       {/* Page content */}

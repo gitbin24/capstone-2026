@@ -93,13 +93,13 @@ export default function Timetable() {
   const totalHeight = TIMES.length * (SLOT_HEIGHT / 2);
 
   return (
-    <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', background: '#f9fafb' }}>
+    <div style={{ flex: 1, overflow: 'hidden', display: 'flex', flexDirection: 'column', background: '#0f172a' }}>
       {/* Header */}
-      <div style={{ background: '#fff', padding: '14px 16px 12px', borderBottom: '1px solid #f0f0f0', flexShrink: 0 }}>
+      <div style={{ background: '#1e293b', padding: '14px 16px 12px', borderBottom: '1px solid #334155', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-          <h2 style={{ fontSize: 18, fontWeight: 700, color: '#111' }}>📅 시간표</h2>
+          <h2 style={{ fontSize: 18, fontWeight: 700, color: '#f1f5f9' }}>📅 시간표</h2>
           <button onClick={() => setShowModal(true)} style={{
-            background: ACCENT, color: '#fff', border: 'none',
+            background: ACCENT, color: '#0f172a', border: 'none',
             borderRadius: 10, padding: '7px 16px', fontSize: 14, cursor: 'pointer', fontWeight: 600,
           }}>+ 과목 추가</button>
         </div>
@@ -110,9 +110,9 @@ export default function Timetable() {
             <button key={s} onClick={() => setSemester(s)} style={{
               flexShrink: 0,
               padding: '6px 14px', borderRadius: 20,
-              border: semester === s ? 'none' : '1px solid #e5e7eb',
-              background: semester === s ? ACCENT : '#fff',
-              color: semester === s ? '#fff' : '#6b7280',
+              border: semester === s ? 'none' : '1px solid #334155',
+              background: semester === s ? ACCENT : '#0f172a',
+              color: semester === s ? '#0f172a' : '#94a3b8',
               fontSize: 13, cursor: 'pointer', fontWeight: semester === s ? 600 : 400,
             }}>{s}</button>
           ))}
@@ -121,8 +121,8 @@ export default function Timetable() {
             placeholder="새 학기 (예: 2025-1)"
             style={{
               flexShrink: 0, padding: '6px 12px', borderRadius: 20,
-              border: '1px dashed #d1d5db', fontSize: 13, color: '#374151',
-              outline: 'none', width: 150, background: '#fafafa',
+              border: '1px dashed #475569', fontSize: 13, color: '#cbd5e1',
+              outline: 'none', width: 150, background: '#0f172a',
             }}
             onKeyDown={e => {
               if (e.key === 'Enter' && e.target.value.trim()) {
@@ -140,27 +140,27 @@ export default function Timetable() {
       <div style={{ flex: 1, overflow: 'auto' }}>
         <div style={{ display: 'flex', minWidth: 500 }}>
           {/* Time column */}
-          <div style={{ width: 46, flexShrink: 0, borderRight: '1px solid #e5e7eb', background: '#fff' }}>
-            <div style={{ height: 36, borderBottom: '1px solid #f0f0f0' }} />
+          <div style={{ width: 46, flexShrink: 0, borderRight: '1px solid #334155', background: '#1e293b' }}>
+            <div style={{ height: 36, borderBottom: '1px solid #334155' }} />
             {TIMES.filter((_, i) => i % 2 === 0).map(t => (
               <div key={t} style={{
                 height: SLOT_HEIGHT,
                 display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-end',
                 paddingRight: 6, paddingTop: 4,
-                borderBottom: '1px solid #f5f5f5',
-                fontSize: 11, color: '#9ca3af',
+                borderBottom: '1px solid #1e293b',
+                fontSize: 11, color: '#64748b',
               }}>{t}</div>
             ))}
           </div>
 
           {/* Day columns */}
           {DAYS.map((day, dayIdx) => (
-            <div key={day} style={{ flex: 1, borderRight: '1px solid #f0f0f0', minWidth: 0 }}>
+            <div key={day} style={{ flex: 1, borderRight: '1px solid #334155', minWidth: 0 }}>
               {/* Day header */}
               <div style={{
                 height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 13, fontWeight: 700, color: '#374151',
-                borderBottom: '1px solid #e5e7eb', background: '#fff',
+                fontSize: 13, fontWeight: 700, color: '#cbd5e1',
+                borderBottom: '1px solid #334155', background: '#1e293b',
                 position: 'sticky', top: 0, zIndex: 2,
               }}>{day}</div>
 
@@ -170,15 +170,15 @@ export default function Timetable() {
                 {Array.from({ length: 13 }, (_, i) => (
                   <div key={i} style={{
                     position: 'absolute', top: i * SLOT_HEIGHT, left: 0, right: 0,
-                    height: SLOT_HEIGHT, borderBottom: '1px solid #f5f5f5',
-                    background: i % 2 === 0 ? '#fff' : '#fafafa',
+                    height: SLOT_HEIGHT, borderBottom: '1px solid #1a2332',
+                    background: i % 2 === 0 ? '#0f172a' : '#111827',
                   }} />
                 ))}
                 {/* Half-hour lines */}
                 {Array.from({ length: 12 }, (_, i) => (
                   <div key={`h${i}`} style={{
                     position: 'absolute', top: i * SLOT_HEIGHT + SLOT_HEIGHT / 2, left: 0, right: 0,
-                    height: 1, background: '#f0f0f0',
+                    height: 1, background: '#1e293b',
                   }} />
                 ))}
 
@@ -230,12 +230,12 @@ export default function Timetable() {
 
       {/* Legend */}
       {subjects.length > 0 && (
-        <div style={{ background: '#fff', borderTop: '1px solid #f0f0f0', padding: '8px 16px', flexShrink: 0 }}>
+        <div style={{ background: '#1e293b', borderTop: '1px solid #334155', padding: '8px 16px', flexShrink: 0 }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {[...new Map(subjects.map(s => [s.subject_name, s])).values()].map(s => (
               <div key={s.subject_name} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <div style={{ width: 10, height: 10, borderRadius: 3, background: s.color }} />
-                <span style={{ fontSize: 12, color: '#374151' }}>{s.subject_name}</span>
+                <span style={{ fontSize: 12, color: '#94a3b8' }}>{s.subject_name}</span>
               </div>
             ))}
           </div>
@@ -245,16 +245,17 @@ export default function Timetable() {
       {/* Add Subject Modal */}
       {showModal && (
         <div style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)',
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)',
           display: 'flex', alignItems: 'flex-end', zIndex: 200,
         }} onClick={e => e.target === e.currentTarget && setShowModal(false)}>
           <div style={{
-            background: '#fff', width: '100%', borderRadius: '20px 20px 0 0',
+            background: '#1e293b', width: '100%', borderRadius: '20px 20px 0 0',
             padding: '20px 20px 40px', maxHeight: '85vh', overflow: 'auto',
+            border: '1px solid #334155',
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <h3 style={{ fontSize: 17, fontWeight: 700, color: '#111' }}>과목 추가</h3>
-              <button onClick={() => setShowModal(false)} style={{ background: 'none', border: 'none', fontSize: 22, cursor: 'pointer', color: '#6b7280' }}>✕</button>
+              <h3 style={{ fontSize: 17, fontWeight: 700, color: '#f1f5f9' }}>과목 추가</h3>
+              <button onClick={() => setShowModal(false)} style={{ background: 'none', border: 'none', fontSize: 22, cursor: 'pointer', color: '#64748b' }}>✕</button>
             </div>
 
             <label style={labelStyle}>과목명</label>
@@ -271,9 +272,9 @@ export default function Timetable() {
                 <button key={d} onClick={() => setForm(f => ({ ...f, day_of_week: i }))}
                   style={{
                     flex: 1, padding: '8px 0', borderRadius: 10,
-                    border: form.day_of_week === i ? 'none' : '1px solid #e5e7eb',
-                    background: form.day_of_week === i ? ACCENT : '#fff',
-                    color: form.day_of_week === i ? '#fff' : '#374151',
+                    border: form.day_of_week === i ? 'none' : '1px solid #334155',
+                    background: form.day_of_week === i ? ACCENT : '#0f172a',
+                    color: form.day_of_week === i ? '#0f172a' : '#94a3b8',
                     fontWeight: form.day_of_week === i ? 700 : 400,
                     cursor: 'pointer', fontSize: 14,
                   }}>{d}</button>
@@ -309,14 +310,14 @@ export default function Timetable() {
                 <button key={c} onClick={() => setForm(f => ({ ...f, color: c }))}
                   style={{
                     width: 32, height: 32, borderRadius: '50%', background: c,
-                    border: form.color === c ? '3px solid #111' : '3px solid transparent',
+                    border: form.color === c ? '3px solid #f1f5f9' : '3px solid transparent',
                     cursor: 'pointer',
                   }} />
               ))}
             </div>
 
             <button onClick={addSubject} style={{
-              width: '100%', padding: 14, background: ACCENT, color: '#fff',
+              width: '100%', padding: 14, background: ACCENT, color: '#0f172a',
               border: 'none', borderRadius: 14, fontSize: 16, cursor: 'pointer', fontWeight: 700,
             }}>저장</button>
           </div>
@@ -326,11 +327,11 @@ export default function Timetable() {
   );
 }
 
-const labelStyle = { fontSize: 13, fontWeight: 600, color: '#374151', display: 'block', marginBottom: 6 };
+const labelStyle = { fontSize: 13, fontWeight: 600, color: '#94a3b8', display: 'block', marginBottom: 6 };
 const modalInputStyle = {
   width: '100%', padding: '10px 12px',
-  border: '1px solid #e5e7eb', borderRadius: 10,
-  fontSize: 14, color: '#111', outline: 'none',
-  marginBottom: 16, background: '#fff',
+  border: '1px solid #334155', borderRadius: 10,
+  fontSize: 14, color: '#f1f5f9', outline: 'none',
+  marginBottom: 16, background: '#0f172a',
   appearance: 'auto',
 };

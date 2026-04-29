@@ -59,11 +59,11 @@ export default function BottomNav({ active, onChange }) {
     <nav style={{
       position: 'fixed', bottom: 0, left: 0, right: 0,
       height: 60,
-      background: '#fff',
-      borderTop: '1px solid #e5e7eb',
+      background: '#1e293b',
+      borderTop: '1px solid #334155',
       display: 'flex',
       zIndex: 100,
-      boxShadow: '0 -2px 10px rgba(0,0,0,0.06)',
+      boxShadow: '0 -2px 10px rgba(0,0,0,0.3)',
     }}>
       {TABS.map(tab => (
         <button

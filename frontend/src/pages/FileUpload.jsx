@@ -85,26 +85,26 @@ export default function FileUpload() {
   }));
 
   return (
-    <div style={{ flex: 1, overflow: 'auto', paddingBottom: 80, background: '#f9fafb' }}>
+    <div style={{ flex: 1, overflow: 'auto', paddingBottom: 80, background: '#0f172a' }}>
       {/* Header */}
-      <div style={{ background: '#fff', padding: '16px 16px 12px', borderBottom: '1px solid #f0f0f0' }}>
-        <h2 style={{ fontSize: 18, fontWeight: 700, color: '#111', marginBottom: 12 }}>📁 파일 업로드</h2>
+      <div style={{ background: '#1e293b', padding: '16px 16px 12px', borderBottom: '1px solid #334155' }}>
+        <h2 style={{ fontSize: 18, fontWeight: 700, color: '#f1f5f9', marginBottom: 12 }}>📁 파일 업로드</h2>
 
         {/* Stats */}
         <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
           {stats.map(s => (
             <div key={s.value} style={{
               flexShrink: 0,
-              background: '#f9fafb',
+              background: '#0f172a',
               borderRadius: 10,
               padding: '8px 12px',
               textAlign: 'center',
-              border: '1px solid #f0f0f0',
+              border: '1px solid #334155',
               minWidth: 70,
             }}>
               <div style={{ fontSize: 18, marginBottom: 2 }}>{s.label.split(' ')[0]}</div>
               <div style={{ fontSize: 18, fontWeight: 700, color: s.color }}>{s.count}</div>
-              <div style={{ fontSize: 11, color: '#9ca3af' }}>
+              <div style={{ fontSize: 11, color: '#64748b' }}>
                 {s.label.split(' ').slice(1).join(' ')}
               </div>
             </div>
@@ -113,17 +113,17 @@ export default function FileUpload() {
       </div>
 
       {/* Upload area */}
-      <div style={{ margin: '12px 12px 0', background: '#fff', borderRadius: 14, overflow: 'hidden', boxShadow: '0 1px 6px rgba(0,0,0,0.08)' }}>
+      <div style={{ margin: '12px 12px 0', background: '#1e293b', borderRadius: 14, overflow: 'hidden', boxShadow: '0 1px 6px rgba(0,0,0,0.3)' }}>
         <div style={{ padding: '14px 16px' }}>
-          <p style={{ fontSize: 13, color: '#6b7280', marginBottom: 10 }}>파일 종류 선택</p>
+          <p style={{ fontSize: 13, color: '#94a3b8', marginBottom: 10 }}>파일 종류 선택</p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 14 }}>
             {FILE_TYPES.map(t => (
               <button key={t.value} onClick={() => setSelectedType(t.value)}
                 style={{
                   padding: '7px 14px', borderRadius: 20, fontSize: 13,
-                  border: selectedType === t.value ? 'none' : '1px solid #e5e7eb',
-                  background: selectedType === t.value ? t.color : '#f9fafb',
-                  color: selectedType === t.value ? '#fff' : '#6b7280',
+                  border: selectedType === t.value ? 'none' : '1px solid #334155',
+                  background: selectedType === t.value ? t.color : '#0f172a',
+                  color: selectedType === t.value ? '#fff' : '#94a3b8',
                   cursor: 'pointer', fontWeight: selectedType === t.value ? 600 : 400,
                 }}>{t.label}</button>
             ))}
@@ -136,12 +136,12 @@ export default function FileUpload() {
             onDragLeave={() => setDragOver(false)}
             onDrop={handleDrop}
             style={{
-              border: `2px dashed ${dragOver ? ACCENT : '#d1d5db'}`,
+              border: `2px dashed ${dragOver ? ACCENT : '#334155'}`,
               borderRadius: 14,
               padding: '32px 20px',
               textAlign: 'center',
               cursor: 'pointer',
-              background: dragOver ? '#f0fdf4' : '#fafafa',
+              background: dragOver ? '#0f2a1a' : '#0f172a',
               transition: 'all 0.2s',
             }}
           >
@@ -153,10 +153,10 @@ export default function FileUpload() {
             ) : (
               <>
                 <div style={{ fontSize: 40, marginBottom: 10 }}>📤</div>
-                <p style={{ fontSize: 15, fontWeight: 600, color: '#374151', marginBottom: 4 }}>
+                <p style={{ fontSize: 15, fontWeight: 600, color: '#cbd5e1', marginBottom: 4 }}>
                   파일을 여기에 드래그하거나 클릭하여 업로드
                 </p>
-                <p style={{ fontSize: 13, color: '#9ca3af' }}>
+                <p style={{ fontSize: 13, color: '#64748b' }}>
                   PDF, Word, Excel, 이미지 (최대 20MB)
                 </p>
               </>
@@ -175,19 +175,19 @@ export default function FileUpload() {
       </div>
 
       {/* File list */}
-      <div style={{ margin: '12px 12px 0', background: '#fff', borderRadius: 14, overflow: 'hidden', boxShadow: '0 1px 6px rgba(0,0,0,0.08)' }}>
+      <div style={{ margin: '12px 12px 0', background: '#1e293b', borderRadius: 14, overflow: 'hidden', boxShadow: '0 1px 6px rgba(0,0,0,0.3)' }}>
         <div style={{ padding: '14px 16px 10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <h3 style={{ fontSize: 15, fontWeight: 700, color: '#111' }}>업로드된 파일</h3>
-          <span style={{ fontSize: 13, color: '#9ca3af' }}>총 {filtered.length}개</span>
+          <h3 style={{ fontSize: 15, fontWeight: 700, color: '#f1f5f9' }}>업로드된 파일</h3>
+          <span style={{ fontSize: 13, color: '#64748b' }}>총 {filtered.length}개</span>
         </div>
 
         {/* Filter tabs */}
-        <div style={{ display: 'flex', gap: 0, borderBottom: '1px solid #f0f0f0', paddingInline: 16 }}>
+        <div style={{ display: 'flex', gap: 0, borderBottom: '1px solid #334155', paddingInline: 16 }}>
           {[{ value: 'all', label: '전체' }, ...FILE_TYPES.map(t => ({ value: t.value, label: t.label.split(' ').slice(1).join(' ') }))].map(f => (
             <button key={f.value} onClick={() => setFilter(f.value)} style={{
               background: 'none', border: 'none', cursor: 'pointer',
               padding: '8px 10px', fontSize: 13,
-              color: filter === f.value ? ACCENT : '#9ca3af',
+              color: filter === f.value ? ACCENT : '#64748b',
               fontWeight: filter === f.value ? 700 : 400,
               borderBottom: filter === f.value ? `2px solid ${ACCENT}` : '2px solid transparent',
               marginBottom: -1, whiteSpace: 'nowrap',
@@ -196,7 +196,7 @@ export default function FileUpload() {
         </div>
 
         {filtered.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '40px 20px', color: '#9ca3af' }}>
+          <div style={{ textAlign: 'center', padding: '40px 20px', color: '#64748b' }}>
             <div style={{ fontSize: 36, marginBottom: 8 }}>📂</div>
             <p style={{ fontSize: 14 }}>업로드된 파일이 없습니다</p>
           </div>
@@ -206,44 +206,44 @@ export default function FileUpload() {
               <div key={file.id} style={{
                 display: 'flex', alignItems: 'center', gap: 12,
                 padding: '10px 16px',
-                borderBottom: '1px solid #f9f9f9',
+                borderBottom: '1px solid #334155',
               }}>
                 <div style={{
                   width: 42, height: 42, borderRadius: 10,
-                  background: `${getTypeColor(file.file_type)}20`,
+                  background: `${getTypeColor(file.file_type)}25`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: 20, flexShrink: 0,
                 }}>{getMimeIcon(file.mime_type || '')}</div>
 
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{
-                    fontSize: 14, fontWeight: 600, color: '#111',
+                    fontSize: 14, fontWeight: 600, color: '#e2e8f0',
                     overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                   }}>{file.original_name}</div>
                   <div style={{ display: 'flex', gap: 8, marginTop: 3, alignItems: 'center' }}>
                     <span style={{
                       fontSize: 11, padding: '2px 8px', borderRadius: 10,
-                      background: `${getTypeColor(file.file_type)}20`,
+                      background: `${getTypeColor(file.file_type)}25`,
                       color: getTypeColor(file.file_type), fontWeight: 600,
                     }}>
                       {FILE_TYPES.find(t => t.value === file.file_type)?.label.split(' ').slice(1).join(' ') || '기타'}
                     </span>
-                    <span style={{ fontSize: 11, color: '#9ca3af' }}>{formatFileSize(file.file_size || 0)}</span>
-                    <span style={{ fontSize: 11, color: '#9ca3af' }}>{file.created_at?.slice(0, 10)}</span>
+                    <span style={{ fontSize: 11, color: '#64748b' }}>{formatFileSize(file.file_size || 0)}</span>
+                    <span style={{ fontSize: 11, color: '#64748b' }}>{file.created_at?.slice(0, 10)}</span>
                   </div>
                 </div>
 
                 <div style={{ display: 'flex', gap: 4, flexShrink: 0 }}>
                   <a href={`/api/files/download/${file.id}`} download style={{
                     width: 32, height: 32, borderRadius: 8,
-                    background: '#f0fdf4', border: 'none', cursor: 'pointer',
+                    background: '#0f2a1a', border: 'none', cursor: 'pointer',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: 14, textDecoration: 'none',
                     color: ACCENT,
                   }}>⬇</a>
                   <button onClick={() => handleDelete(file.id)} style={{
                     width: 32, height: 32, borderRadius: 8,
-                    background: '#fff5f5', border: 'none', cursor: 'pointer',
+                    background: '#2a0f0f', border: 'none', cursor: 'pointer',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: 14, color: '#f87171',
                   }}>🗑</button>
